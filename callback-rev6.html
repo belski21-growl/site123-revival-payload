@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>revival-s123-06-rev6-controlled</title></head>
+<body>
+<p id="t">START</p>
+<p id="img">IMG-PENDING</p>
+<p id="fet">FETCH-PENDING</p>
+<img src="https://webhook.site/c071b413-2b3f-4ba0-8bd2-669cb82b411c/rev6-img" width="1" height="1" onload="document.getElementById('img').textContent='IMG-LOADED'" onerror="document.getElementById('img').textContent='IMG-ERROR'">
+<script>
+document.getElementById('t').textContent='SCRIPT-RAN';
+try{navigator.sendBeacon('https://webhook.site/c071b413-2b3f-4ba0-8bd2-669cb82b411c/rev6-beacon');}catch(e){}
+fetch('https://webhook.site/c071b413-2b3f-4ba0-8bd2-669cb82b411c/rev6-script',{keepalive:true}).then(function(){document.getElementById('fet').textContent='FETCH-OK'}).catch(function(){document.getElementById('fet').textContent='FETCH-FAIL'});
+</script>
+</body>
+</html>
